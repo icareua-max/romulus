@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Romulus — Herdr для Intel Mac</title>
+<style>
+  :root { --bg:#0d0f14; --card:#161a22; --fg:#e9edf5; --muted:#9aa4b8; --accent:#ffb454; --line:#262c38; }
+  * { box-sizing:border-box }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { padding:28px 20px; border-bottom:1px solid var(--line); }
+  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+  .brand { font-weight:800; font-size:22px; letter-spacing:.5px }
+  .brand span { color:var(--accent) }
+  .hero { padding:70px 20px 50px; text-align:center; }
+  .hero h1 { font-size:clamp(32px,6vw,58px); line-height:1.1; margin:0 0 18px }
+  .hero p { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 32px }
+  .btn { display:inline-block; padding:14px 24px; margin:6px; border-radius:10px; text-decoration:none; font-weight:700; background:var(--accent); color:#1b1206 }
+  .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--line) }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; padding:0 20px 50px }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px }
+  .card h3 { margin:0 0 8px; font-size:18px }
+  .card p { color:var(--muted); margin:0 }
+  .badge { display:inline-block; background:#2a2115; color:var(--accent); border:1px solid #5a4225; border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:14px }
+  section { padding:20px 20px 60px }
+  h2 { font-size:28px; margin:0 0 16px }
+  pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:auto; color:#d6e2ff }
+  code { font-family:ui-monospace,Menlo,Consolas,monospace }
+  a { color:var(--accent) }
+  footer { border-top:1px solid var(--line); padding:26px 20px; color:var(--muted); text-align:center }
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">Rom<span>ulus</span></div></div></header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">macOS Intel · x86_64</div>
+    <h1>Herdr заработал<br>на Intel Mac</h1>
+    <p>Готовая офлайн-сборка: графическое приложение, терминальный клиент и фоновый движок — с описанием и установщиком. Без Rosetta и без сборки на своём Маке.</p>
+    <a class="btn" href="https://github.com/icareua-max/romulus/releases/latest/download/Herdr-Intel-offline-installer.dmg">Скачать DMG</a>
+    <a class="btn ghost" href="https://github.com/icareua-max/romulus/releases/latest/download/Herdr-Intel-offline-installer.tar.gz">Скачать .tar.gz</a>
+  </div>
+</div>
+
+<div class="wrap grid">
+  <div class="card"><h3>Herdr.app 0.1.18</h3><p>Графическое приложение, собранное из исходников official репозитория под x86_64.</p></div>
+  <div class="card"><h3>Herdr TUI 0.9.5</h3><p>Терминальный клиент для работы с агентами прямо в терминале.</p></div>
+  <div class="card"><h3>herdr-core 0.1.22</h3><p>Движок, в котором терминалы продолжают работать после закрытия окна.</p></div>
+</div>
+
+<section class="wrap">
+  <h2>Установка</h2>
+  <p>Скопируйте DMG или архив на другой Intel Mac, откройте папку и выполните:</p>
+  <pre><code>sh ./install.sh</code></pre>
+  <p>Приложение появится в <code>~/Applications/Herdr.app</code>, команды <code>herdr-app</code>, <code>herdr</code> и <code>hc</code> — в <code>~/.local/bin</code>.</p>
+  <p>Если macOS ругается на «неизвестного разработчика» после переноса через интернет:</p>
+  <pre><code>xattr -dr com.apple.quarantine ~/Applications/Herdr.app</code></pre>
+</section>
+
+<footer>
+  <div class="wrap">Herdr — открытый проект под лицензией Apache-2.0. Romulus — только сборка и установщик.
+  <br><a href="https://github.com/icareua-max/romulus">Исходники страницы и скрипт установки на GitHub</a></div>
+</footer>
+</body>
+</html>
