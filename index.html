@@ -3,30 +3,36 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Romulus — Herdr для Intel Mac</title>
+<title>Romulus — Herdr для Intel Mac и Windows</title>
 <style>
-  :root { --bg:#0d0f14; --card:#161a22; --fg:#e9edf5; --muted:#9aa4b8; --accent:#ffb454; --line:#262c38; }
+  :root { --bg:#0d0f14; --card:#161a22; --fg:#e9edf5; --muted:#9aa4b8; --accent:#ffb454; --line:#262c38; --good:#6ee7a8; }
   * { box-sizing:border-box }
   body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
   header { padding:28px 20px; border-bottom:1px solid var(--line); }
-  .wrap { max-width:900px; margin:0 auto; padding:0 20px; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
   .brand { font-weight:800; font-size:22px; letter-spacing:.5px }
   .brand span { color:var(--accent) }
-  .hero { padding:70px 20px 50px; text-align:center; }
+  .hero { padding:64px 20px 42px; text-align:center; }
   .hero h1 { font-size:clamp(32px,6vw,58px); line-height:1.1; margin:0 0 18px }
-  .hero p { color:var(--muted); font-size:19px; max-width:640px; margin:0 auto 32px }
+  .hero p { color:var(--muted); font-size:19px; max-width:680px; margin:0 auto 30px }
   .btn { display:inline-block; padding:14px 24px; margin:6px; border-radius:10px; text-decoration:none; font-weight:700; background:var(--accent); color:#1b1206 }
   .btn.ghost { background:transparent; color:var(--fg); border:1px solid var(--line) }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; padding:0 20px 50px }
+  .btn.win { background:var(--good); color:#06271a }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px; padding:0 20px 46px }
   .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:24px }
   .card h3 { margin:0 0 8px; font-size:18px }
   .card p { color:var(--muted); margin:0 }
   .badge { display:inline-block; background:#2a2115; color:var(--accent); border:1px solid #5a4225; border-radius:999px; padding:4px 12px; font-size:13px; margin-bottom:14px }
-  section { padding:20px 20px 60px }
+  section { padding:14px 20px 54px }
   h2 { font-size:28px; margin:0 0 16px }
+  table { width:100%; border-collapse:collapse; margin:10px 0 20px }
+  th,td { text-align:left; padding:12px 10px; border-bottom:1px solid var(--line); vertical-align:top }
+  th { color:var(--accent) }
   pre { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px; overflow:auto; color:#d6e2ff }
   code { font-family:ui-monospace,Menlo,Consolas,monospace }
   a { color:var(--accent) }
+  .warn { color:#ffcf70 }
+  .praise { font-size:18px; color:#dfe7f7 }
   footer { border-top:1px solid var(--line); padding:26px 20px; color:var(--muted); text-align:center }
 </style>
 </head>
@@ -35,32 +41,52 @@
 
 <div class="hero">
   <div class="wrap">
-    <div class="badge">macOS Intel · x86_64</div>
-    <h1>Herdr заработал<br>на Intel Mac</h1>
-    <p>Готовая офлайн-сборка: графическое приложение, терминальный клиент и фоновый движок — с описанием и установщиком. Без Rosetta и без сборки на своём Маке.</p>
-    <a class="btn" href="https://github.com/icareua-max/romulus/releases/latest/download/Herdr-Intel-offline-installer.dmg">Скачать DMG</a>
-    <a class="btn ghost" href="https://github.com/icareua-max/romulus/releases/latest/download/Herdr-Intel-offline-installer.tar.gz">Скачать .tar.gz</a>
+    <div class="badge">Intel Mac · Windows 11 / 10 · x86_64</div>
+    <h1>Herdr в главной роли<br>на твоём компьютере</h1>
+    <p>Готовые офлайн-пакеты: графическое приложение, терминальный клиент и фоновый движок. Скачай, распакуй, запусти установщик — и агенты работают. Без компиляторов, без интернета, без прав администратора.</p>
+    <a class="btn" href="https://github.com/icareua-max/romulus/releases/latest/download/Herdr-Intel-offline-installer.dmg">Скачать для macOS Intel</a>
+    <a class="btn win" href="https://github.com/icareua-max/romulus/releases/latest/download/Romulus-Windows-x86_64-offline-installer.zip">Скачать для Windows</a>
+    <a class="btn ghost" href="https://github.com/icareua-max/romulus/releases/latest">Все файлы на GitHub</a>
   </div>
 </div>
 
 <div class="wrap grid">
-  <div class="card"><h3>Herdr.app 0.1.18</h3><p>Графическое приложение, собранное из исходников official репозитория под x86_64.</p></div>
-  <div class="card"><h3>Herdr TUI 0.9.5</h3><p>Терминальный клиент для работы с агентами прямо в терминале.</p></div>
-  <div class="card"><h3>herdr-core 0.1.22</h3><p>Движок, в котором терминалы продолжают работать после закрытия окна.</p></div>
+  <div class="card"><h3>Herdr.app 0.1.18</h3><p>Красивое графическое приложение. На Intel Mac — нативная сборка из исходников, без Rosetta.</p></div>
+  <div class="card"><h3>Herdr TUI 0.9.5</h3><p>Терминальный клиент для тех, кто живёт в консоли. Вместе с ConPTY для Windows.</p></div>
+  <div class="card"><h3>herdr-core 0.1.22</h3><p>Движок, благодаря которому агенты продолжают работать, когда окно закрыто.</p></div>
 </div>
 
 <section class="wrap">
+  <h2>Почему это удобно</h2>
+  <p class="praise">Один архив вместо дня сборки. Никаких Rust, Zig, Xcode и двадцати зависимостей. Установка офлайн, без интернета и без прав администратора — на Intel Mac и на Windows. Всё сразу: GUI для глаз, TUI для скорости, <code>hc</code> для автоматизации. Агенты не пропадают при закрытии окна. Это Herdr без лишних преград.</p>
+</section>
+
+<section class="wrap">
+  <h2>Что поддерживается</h2>
+  <table>
+    <tr><th>Система</th><th>Статус</th><th>Файл</th></tr>
+    <tr><td>macOS Intel (x86_64)</td><td>✅ Полностью</td><td><code>Herdr-Intel-offline-installer.dmg</code> / <code>.tar.gz</code></td></tr>
+    <tr><td>Windows 11</td><td>✅ Полностью</td><td rowspan="2"><code>Romulus-Windows-x86_64-offline-installer.zip</code></td></tr>
+    <tr><td>Windows 10 (1803+)</td><td>✅ Полностью</td></tr>
+    <tr><td>Windows 8 / 8.1</td><td class="warn">⚠️ Файлы устанавливаются, но GUI/TUI требуют Windows 10+</td><td>тот же архив</td></tr>
+  </table>
+</section>
+
+<section class="wrap">
   <h2>Установка</h2>
-  <p>Скопируйте DMG или архив на другой Intel Mac, откройте папку и выполните:</p>
+  <h3>macOS Intel</h3>
   <pre><code>sh ./install.sh</code></pre>
   <p>Приложение появится в <code>~/Applications/Herdr.app</code>, команды <code>herdr-app</code>, <code>herdr</code> и <code>hc</code> — в <code>~/.local/bin</code>.</p>
-  <p>Если macOS ругается на «неизвестного разработчика» после переноса через интернет:</p>
-  <pre><code>xattr -dr com.apple.quarantine ~/Applications/Herdr.app</code></pre>
+  <h3>Windows 11 / 10</h3>
+  <p>Распакуй ZIP и дважды щёлкни <code>install.cmd</code> либо выполни в PowerShell:</p>
+  <pre><code>powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1</code></pre>
+  <p>Ярлыки <strong>Herdr</strong> и <strong>Herdr TUI</strong> появятся в меню «Пуск», PATH обновится автоматически.</p>
+  <p class="warn">Если macOS или Windows блокируют файл после переноса через интернет, сними блокировку: на macOS — <code>xattr -dr com.apple.quarantine ~/Applications/Herdr.app</code>, на Windows — «Разблокировать» в свойствах ZIP.</p>
 </section>
 
 <footer>
-  <div class="wrap">Herdr — открытый проект под лицензией Apache-2.0. Romulus — только сборка и установщик.
-  <br><a href="https://github.com/icareua-max/romulus">Исходники страницы и скрипт установки на GitHub</a></div>
+  <div class="wrap">Herdr — открытый проект под лицензией Apache-2.0. Romulus — только упаковка, установщики и описание.
+  <br><a href="https://github.com/icareua-max/romulus">Репозиторий со всеми файлами</a></div>
 </footer>
 </body>
 </html>
